@@ -92,6 +92,9 @@ class ReportTest(unittest.TestCase):
     def test_manifest(self):
         entries = rows(ROOT / "provenance/files.csv")
         self.assertEqual(len(entries), 262)
+        additions = rows(ROOT / "provenance/ik_files.csv")
+        self.assertTrue(additions)
+        entries.extend(additions)
         mapping = {r["absolute_path"]: r for r in entries}
         self.assertEqual(len(mapping), len(entries))
         for r in entries:
@@ -109,6 +112,8 @@ class ReportTest(unittest.TestCase):
                 if p.parent.name == "camera"
                 else "fit_audit_20261214/" + str(p.relative_to(RESULTS))
             )
+            if p.parent.name == "ik":
+                rel = "ik_comparison_20261214/ik/" + p.name
             match = [v for k, v in mapping.items() if k.endswith("/" + rel)]
             self.assertEqual(len(match), 1, rel)
             self.assertEqual(
@@ -119,7 +124,19 @@ class ReportTest(unittest.TestCase):
         for p in [ROOT / "README.md", *(ROOT / "docs").glob("*.md")]:
             for ref in re.findall(r"\]\(([^)]+)\)", p.read_text()):
                 if not ref.startswith("https://"):
-                    self.assertTrue((p.parent / ref).exists(), ref)
+                    target, _, anchor = ref.partition("#")
+                    file = p.parent / target
+                    self.assertTrue(file.exists(), ref)
+                    if anchor.startswith("L"):
+                        self.assertRegex(anchor, r"^L[0-9]+(-L[0-9]+)?$")
+                        lines = list(map(int, re.findall(r"[0-9]+", anchor)))
+                        self.assertTrue(
+                            1
+                            <= lines[0]
+                            <= lines[-1]
+                            <= len(file.read_text().splitlines()),
+                            ref,
+                        )
         for chart in (ROOT / "figures").glob("*.svg"):
             ET.parse(chart)
 

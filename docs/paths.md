@@ -1,13 +1,21 @@
 # 开发机文件与行号索引
 
-2026-12-14 在资源区 5 对两处实验目录做了快照。[文件清单](../provenance/files.csv)逐项记录 **262 个文件的绝对路径、字节数、SHA-256**。清单便于有访问权限的成员查找原件，路径不提供访问权限。它覆盖实验输入、脚本、日志和产物，跳过缓存、下载工具及依赖库。目录如迁移，可通过哈希匹配原件。
+2026-12-14 在资源区 5 保存了两轮实验快照。[新增 IK 文件清单](../provenance/ik_files.csv)收录默认 IK 和逐项对照的 160 个文件。首轮[文件清单](../provenance/files.csv)逐项记录 **262 个文件的绝对路径、字节数、SHA-256**。清单便于有访问权限的成员查找原件，路径不提供访问权限。它覆盖实验输入、脚本、日志和产物，跳过缓存、下载工具及依赖库。目录如迁移，可通过哈希匹配原件。
 
 |下文简称|开发机绝对目录|
 |---|---|
 |F| `/project/fileset/xts0007/260802038/fit_audit_20261214` |
+|I| `/project/fileset/xts0007/260802038/ik_comparison_20261214` |
 |C| `/project/fileset/xts0007/260802038/camera_audit_20261214` |
 
-`D` 取 `EgoPW`、`SceneEgo`、`EgoWholeBody`、`UnrealEgo-RW`、`EgoFishBody` 之一。表中 `F/` 和 `C/` 分别替换为上表目录。
+`D` 取 `EgoPW`、`SceneEgo`、`EgoWholeBody`、`UnrealEgo-RW`、`EgoFishBody` 之一。表中 `F/`、`I/` 和 `C/` 分别替换为上表目录。
+
+## 新增的默认 IK 对照
+
+- `I/scripts/compare_ik.py` 调用上游引擎。上游源文件及模型与首轮相同，见下表。新增实验目录的 `inputs`、`scores`、`vp`、`SMPLX_NEUTRAL.npz`、`shared_temporal`、`weight_sweep` 都指向首轮目录。
+- `I/ik/<阶段>/D_起始行号.npz` 保存逐帧参数。阶段取 `A16`、`A10`、`B`、`C` 或 `D`，末尾的起始行号仍按 32,768 条一批、6 位数字编号。例如原始默认配置的 EgoPW 第 121920 行对应 `I/ik/A16/EgoPW_098304.npz` 的第 23616 行。
+- `I/ik/<阶段>/D_scores.npz` 保存完整模型回算分数。`s` 按原行序排列，依次是相机、双髋、PA 三列。`steps` 按批次记录迭代次数。对照组 train 和 E 直接从 `F/scores/D.npz` 的第 0–2 和 3–5 列读取。
+- `I/ik/` 内有 `summary.csv`、`paired.csv`、`checks.json`、`batch_check.csv` 及 `diagnostics.csv`。日志在 `I/` 下。见[实验说明](ik.md)及[公开汇总](../results/ik/)。
 
 ## 输入、代码和汇总
 

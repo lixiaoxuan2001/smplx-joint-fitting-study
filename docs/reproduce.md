@@ -9,7 +9,7 @@ python3 -B -m unittest discover -s tests -v
 python3 scripts/charts.py
 ```
 
-这一步用公开的五套分项均值核对合计。若要从逐帧数组重算，请在拥有数据访问权限的环境中按[路径索引](paths.md)查找原始产物。对开发机上的 262 个文件做完整校验可运行 `python3 scripts/verify_manifest.py`。
+这一步用公开的五套分项均值核对合计。若要从逐帧数组重算，请在拥有数据访问权限的环境中按[路径索引](paths.md)查找原始产物。对开发机上的两份文件清单做完整校验可运行 `python3 scripts/verify_manifest.py`。
 
 ## 仅复核相机
 
@@ -62,6 +62,26 @@ bash reproduce.sh "$F/EgoSMPLX_annotations" "$F/SMPLX_NEUTRAL.npz" \
 - 分数使用未舍入数据计算。不同设备或软件版本下 GPU 优化存在数值差异，重跑请比较指标及前向误差。文件哈希用于核对存档原件。
 - 开发机实验曾调用上游 `rigid_align` 做交叉验证。公开脚本以[独立单样本实现](../scripts/repo_alignment.py)核对批量 PA，无需复制上游函数。公开版也统一了配置路径、导入和控制实验入口。
 
-### 发布前复核范围
+### 首轮发布前复核范围
 
 使用原机中间数组重新生成了 522,248 条记录的基线汇总、十组汇总、诊断、配对差值与人物统计，和原件逐字节一致。五套相机统计及可微投影检查通过。另用 SceneEgo 前 32 条记录完成 300 步逐帧、共享时序 0.20、0.02 以及 0.02 加 2D 0.05 的 GPU 运行和评分检查。未用整理后的入口从头重跑全量拟合。
+
+## 复现默认 IK 和逐项对照
+
+[补充入口](../reproduce_ik.sh)复用上面生成的实验目录。也可直接使用原开发机的输入和已有 E 组结果。运行环境与首轮相同。首次获取上游源码时请固定到本页指定提交。
+
+```bash
+F=/project/fileset/xts0007/260802038/fit_audit_20261214
+export PYTHONPATH="$F/lib${PYTHONPATH:+:$PYTHONPATH}"
+bash reproduce_ik.sh "$F" "$F/EgoSMPLX" "$F/../ik-new-run"
+```
+
+第一参数为包含 `inputs`、`scores`、`shared_temporal` 和 `weight_sweep/targets` 的基线目录，第二参数为上游源码目录，第三参数为尚不存在的输出目录。入口按顺序运行以下脚本。
+
+1. [compare_ik.py](../scripts/compare_ik.py) 运行 A16、A10、B、C、D。全量沿用相同数据集顺序和批次切分。传入阶段名可以单独运行指定组。
+2. [validate_ik.py](../scripts/validate_ik.py) 逐条用完整 SMPL-X 回算，检查关节与 PA 的数值差。发布运行时使用 `--wait 300` 允许与拟合并行，顺序执行可省略等待。
+3. [ik_batch_check.py](../scripts/ik_batch_check.py) 在每套数据上按随机种子 20261214 抽同样的 5 条记录做批大小检查。
+4. [ik_diagnostics.py](../scripts/ik_diagnostics.py) 复核相机坐标下的质心偏差、2D 和运动指标。
+5. [aggregate_ik.py](../scripts/aggregate_ik.py) 读入原训练参数和逐帧 E 组已有得分，重算[逐阶段统计](../results/ik/summary.csv)和[配对变化](../results/ik/paired.csv)。
+
+以上脚本只读取链接指向的基线文件。新增结果位于输出目录中的 `ik/`。只有五组新增配置执行了全量优化，E 与 train 沿用首轮全量回算。

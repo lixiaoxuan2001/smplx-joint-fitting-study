@@ -21,7 +21,7 @@ class Joints:
         self.dirs = (
             (reg @ model.shapedirs.double().flatten(1))
             .float()
-            .reshape(66, 10)
+            .reshape(66, model.shapedirs.shape[-1])
             .T.contiguous()
         )
         self.parents = model.parents[:22].tolist()
@@ -83,7 +83,7 @@ def loss(a, b):
     return F.smooth_l1_loss(a * 1000, b * 1000, beta=30.0, reduction="sum") / 39
 
 
-def solve(y, fk, vp, steps):
+def solve(y, fk, vp, steps, *, decay=True):
     target, ro, t = init(fk, y)
     n = len(y)
     values = {
@@ -102,7 +102,7 @@ def solve(y, fk, vp, steps):
     )
     weights = {"data": 10.0, "poZ_body": 0.01, "betas": 0.5}
     for step in range(steps):
-        if step in [int(0.65 * steps), int(0.9 * steps)]:
+        if decay and step in [int(0.65 * steps), int(0.9 * steps)]:
             for g in opt.param_groups:
                 g["lr"] *= 0.2
         closure(weights, v)
