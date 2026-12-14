@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="282" viewBox="0 0 1200 282" role="img"><title>逐帧 E 与分层 IK 的两项关节误差，全量记录，单位毫米</title>
+<rect x="0" y="0" width="1200" height="282" rx="0" fill="#ffffff"/>
+<line x1="600" y1="30" x2="600" y2="254" stroke="#d3dfe7" stroke-width="2" stroke-linecap="round"/>
+<text x="40" y="52" font-size="27" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">PA-MPJPE  (mm)</text>
+<text x="551" y="52" font-size="25" font-weight="700" text-anchor="end" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">下降 35.03%</text>
+<line x1="159.0" y1="80" x2="159.0" y2="214" stroke="#d3dfe7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="159.0" y="246" font-size="19" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">0</text>
+<line x1="255.0" y1="80" x2="255.0" y2="214" stroke="#d3dfe7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="255.0" y="246" font-size="19" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">5</text>
+<line x1="351.0" y1="80" x2="351.0" y2="214" stroke="#d3dfe7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="351.0" y="246" font-size="19" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">10</text>
+<line x1="447.0" y1="80" x2="447.0" y2="214" stroke="#d3dfe7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="447.0" y="246" font-size="19" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">15</text>
+<line x1="543.0" y1="80" x2="543.0" y2="214" stroke="#d3dfe7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="543.0" y="246" font-size="19" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">20</text>
+<text x="40" y="121" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">逐帧 E</text>
+<rect x="159" y="97" width="310.6226415607323" height="32" rx="3" fill="#2759b2"/>
+<text x="480.6226415607323" y="121" font-size="23" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">16.178</text>
+<text x="40" y="189" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">分层 IK</text>
+<rect x="159" y="165" width="201.807240525234" height="32" rx="3" fill="#00755b"/>
+<text x="371.80724052523396" y="189" font-size="23" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">10.511</text>
+<text x="640" y="52" font-size="27" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">相机 MPJPE  (mm)</text>
+<text x="1151" y="52" font-size="25" font-weight="700" text-anchor="end" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">下降 37.29%</text>
+<line x1="759.0" y1="80" x2="759.0" y2="214" stroke="#d3dfe7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="759.0" y="246" font-size="19" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">0</text>
+<line x1="855.0" y1="80" x2="855.0" y2="214" stroke="#d3dfe7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="855.0" y="246" font-size="19" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">5</text>
+<line x1="951.0" y1="80" x2="951.0" y2="214" stroke="#d3dfe7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="951.0" y="246" font-size="19" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">10</text>
+<line x1="1047.0" y1="80" x2="1047.0" y2="214" stroke="#d3dfe7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1047.0" y="246" font-size="19" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">15</text>
+<line x1="1143.0" y1="80" x2="1143.0" y2="214" stroke="#d3dfe7" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1143.0" y="246" font-size="19" font-weight="400" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">20</text>
+<text x="640" y="121" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">逐帧 E</text>
+<rect x="759" y="97" width="304.0272228418664" height="32" rx="3" fill="#2759b2"/>
+<text x="1074.0272228418664" y="121" font-size="23" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">15.835</text>
+<text x="640" y="189" font-size="23" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">分层 IK</text>
+<rect x="759" y="165" width="190.6423536443567" height="32" rx="3" fill="#00755b"/>
+<text x="960.6423536443567" y="189" font-size="23" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">9.929</text>
+</svg>

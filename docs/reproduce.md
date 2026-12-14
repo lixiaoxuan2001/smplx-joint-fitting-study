@@ -2,14 +2,22 @@
 
 ## 只检查公开结果
 
-在仓库根目录运行以下命令。只用 Python 3.11 标准库即可检查所有方法的加权统计、配对差值、原机文件哈希与文档链接，并重画两幅图。
+在仓库根目录运行以下命令。只用 Python 3.11 标准库即可检查所有方法的加权统计、配对差值、公开结果与清单的哈希对应关系及文档链接，并重画六幅 SVG 图。
 
 ```bash
 python3 -B -m unittest discover -s tests -v
 python3 scripts/charts.py
+python3 scripts/study_figures.py
 ```
 
-这一步用公开的五套分项均值核对合计。若要从逐帧数组重算，请在拥有数据访问权限的环境中按[路径索引](paths.md)查找原始产物。对开发机上的两份文件清单做完整校验可运行 `python3 scripts/verify_manifest.py`。
+首页四张图由[绘图脚本](../scripts/study_figures.py)读取汇总表生成。另需导出两倍分辨率 PNG 和单页 PDF 时，请在安装了 Cairo 和中文字体的环境运行以下命令。已发布的版本使用 macOS 的 Heiti SC 和 Arial。其他系统如遇缺字，可将绘图脚本的 `FONT` 首选字体改为当地已安装的中文字体，再检查导出结果。
+
+```bash
+python3 -m pip install cairosvg==2.8.2
+python3 scripts/study_figures.py --export
+```
+
+这一步用公开的五套分项均值核对合计。若要从逐帧数组重算，请在拥有数据访问权限的环境中按[路径索引](paths.md)查找原始产物。对开发机上的三份文件清单做完整校验可运行 `python3 scripts/verify_manifest.py`。
 
 ## 仅复核相机
 
@@ -85,3 +93,18 @@ bash reproduce_ik.sh "$F" "$F/EgoSMPLX" "$F/../ik-new-run"
 5. [aggregate_ik.py](../scripts/aggregate_ik.py) 读入原训练参数和逐帧 E 组已有得分，重算[逐阶段统计](../results/ik/summary.csv)和[配对变化](../results/ik/paired.csv)。
 
 以上脚本只读取链接指向的基线文件。新增结果位于输出目录中的 `ik/`。只有五组新增配置执行了全量优化，E 与 train 沿用首轮全量回算。
+
+## 复现骨长与分层 IK
+
+[本轮入口](../experiments/bone_ik/reproduce.sh)使用首轮的逐帧 E、共享体型 T00 和分组文件，无需先运行默认 IK 对照。可用首轮新建的输出目录替换第一参数，第二参数仍指向指定版本的上游源码，第三参数为尚不存在的新目录。
+
+```bash
+F=/project/fileset/xts0007/260802038/fit_audit_20261214
+bash experiments/bone_ik/reproduce.sh "$F" "$F/EgoSMPLX" "$F/../bone-ik-new-run"
+```
+
+1. 检查每套数据的 `inputs`、`scores` 和 `shared_temporal` 产物，包括 `temporal/*_scores.npz`。最后一类文件提供 E 的运动分数。分层求解本身没有时序损失。
+2. [求解器](../scripts/bone_ik.py)分别生成 bone、no_bone、flat、tight 和 guard 五套参数。[算法说明](methodology.md)列出了体型目标、分层步骤和拟合输入。
+3. [验证脚本](../scripts/bone_validate.py)用完整 SMPL-X 逐行回算。随后[汇总脚本](../scripts/bone_report.py)写入 `report/` 下的三个文件，可与[公开结果](../results/bone_ik/)比较。
+
+发布时复核了三份清单内的原机文件、公开汇总和图表。此次发布沿用已完成的全量拟合，没有从零重跑三轮优化。

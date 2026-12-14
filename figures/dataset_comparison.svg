@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img"><title>同一组 13 关节的平均误差，越小越好</title>
+<rect x="0" y="0" width="1200" height="438" rx="0" fill="#ffffff"/>
+<text x="30" y="43" font-size="25" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">分数据集误差</text>
+<circle cx="831" cy="35" r="8" fill="#2759b2"/>
+<text x="852" y="43" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">逐帧 E</text>
+<circle cx="999" cy="35" r="8" fill="#00755b"/>
+<text x="1020" y="43" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">分层 IK</text>
+<text x="215" y="90" font-size="22" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">PA-MPJPE  (mm)</text>
+<text x="703" y="90" font-size="22" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">相机 MPJPE  (mm)</text>
+<line x1="30" y1="105" x2="1168" y2="105" stroke="#d3dfe7" stroke-width="2" stroke-linecap="round"/>
+<text x="30" y="147" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">EgoPW</text>
+<line x1="215" y1="140" x2="499" y2="140" stroke="#d3dfe7" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="361.1131130484888" y1="140" x2="395.4265717122688" y2="140" stroke="#95acb8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="395.4265717122688" cy="140" r="8" fill="#2759b2"/>
+<circle cx="361.1131130484888" cy="140" r="8" fill="#00755b"/>
+<text x="586" y="147" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">20.620</text>
+<text x="670" y="147" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">16.699</text>
+<line x1="703" y1="140" x2="987" y2="140" stroke="#d3dfe7" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="843.949337057563" y1="140" x2="881.4521858293114" y2="140" stroke="#95acb8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="881.4521858293114" cy="140" r="8" fill="#2759b2"/>
+<circle cx="843.949337057563" cy="140" r="8" fill="#00755b"/>
+<text x="1074" y="147" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">20.395</text>
+<text x="1158" y="147" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">16.108</text>
+<text x="30" y="205" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">SceneEgo</text>
+<line x1="215" y1="198" x2="499" y2="198" stroke="#d3dfe7" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="290.607665586562" y1="198" x2="352.25819325137604" y2="198" stroke="#95acb8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="352.25819325137604" cy="198" r="8" fill="#2759b2"/>
+<circle cx="290.607665586562" cy="198" r="8" fill="#00755b"/>
+<text x="586" y="205" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">15.687</text>
+<text x="670" y="205" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">8.641</text>
+<line x1="703" y1="198" x2="987" y2="198" stroke="#d3dfe7" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="775.7018359710329" y1="198" x2="839.2622699060362" y2="198" stroke="#95acb8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="839.2622699060362" cy="198" r="8" fill="#2759b2"/>
+<circle cx="775.7018359710329" cy="198" r="8" fill="#00755b"/>
+<text x="1074" y="205" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">15.573</text>
+<text x="1158" y="205" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">8.309</text>
+<text x="30" y="263" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">EgoWholeBody</text>
+<line x1="215" y1="256" x2="499" y2="256" stroke="#d3dfe7" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="432.55173946258765" y1="256" x2="484.2270098405174" y2="256" stroke="#95acb8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="484.2270098405174" cy="256" r="8" fill="#2759b2"/>
+<circle cx="432.55173946258765" cy="256" r="8" fill="#00755b"/>
+<text x="586" y="263" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">30.769</text>
+<text x="670" y="263" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">24.863</text>
+<line x1="703" y1="256" x2="987" y2="256" stroke="#d3dfe7" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="894.8225411824014" y1="256" x2="956.0098623689752" y2="256" stroke="#95acb8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="956.0098623689752" cy="256" r="8" fill="#2759b2"/>
+<circle cx="894.8225411824014" cy="256" r="8" fill="#00755b"/>
+<text x="1074" y="263" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">28.915</text>
+<text x="1158" y="263" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">21.923</text>
+<text x="30" y="321" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">UnrealEgo-RW</text>
+<line x1="215" y1="314" x2="499" y2="314" stroke="#d3dfe7" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="289.8226995372439" y1="314" x2="353.26949873648823" y2="314" stroke="#95acb8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="353.26949873648823" cy="314" r="8" fill="#2759b2"/>
+<circle cx="289.8226995372439" cy="314" r="8" fill="#00755b"/>
+<text x="586" y="321" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">15.802</text>
+<text x="670" y="321" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">8.551</text>
+<line x1="703" y1="314" x2="987" y2="314" stroke="#d3dfe7" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="774.8522004668098" y1="314" x2="839.1108669265022" y2="314" stroke="#95acb8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="839.1108669265022" cy="314" r="8" fill="#2759b2"/>
+<circle cx="774.8522004668098" cy="314" r="8" fill="#00755b"/>
+<text x="1074" y="321" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">15.556</text>
+<text x="1158" y="321" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">8.212</text>
+<text x="30" y="379" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">EgoFishBody</text>
+<line x1="215" y1="372" x2="499" y2="372" stroke="#d3dfe7" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="216.45022482620695" y1="372" x2="253.69924879930653" y2="372" stroke="#95acb8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="253.69924879930653" cy="372" r="8" fill="#2759b2"/>
+<circle cx="216.45022482620695" cy="372" r="8" fill="#00755b"/>
+<text x="586" y="379" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">4.423</text>
+<text x="670" y="379" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">0.166</text>
+<line x1="703" y1="372" x2="987" y2="372" stroke="#d3dfe7" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="704.566250776248" y1="372" x2="741.6311665280413" y2="372" stroke="#95acb8" stroke-width="4" stroke-linecap="round"/>
+<circle cx="741.6311665280413" cy="372" r="8" fill="#2759b2"/>
+<circle cx="704.566250776248" cy="372" r="8" fill="#00755b"/>
+<text x="1074" y="379" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">4.415</text>
+<text x="1158" y="379" font-size="20" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">0.179</text>
+<text x="30" y="429" font-size="18" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">每行左侧绿点为分层 IK，右侧蓝点为逐帧 E。两列共用 0 至 32.5 mm 的线性刻度。</text>
+</svg>

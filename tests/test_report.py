@@ -93,8 +93,12 @@ class ReportTest(unittest.TestCase):
         entries = rows(ROOT / "provenance/files.csv")
         self.assertEqual(len(entries), 262)
         additions = rows(ROOT / "provenance/ik_files.csv")
-        self.assertTrue(additions)
+        self.assertEqual(len(additions), 160)
         entries.extend(additions)
+        bone = rows(ROOT / "provenance/bone_ik_files.csv")
+        self.assertEqual(len(bone), 71)
+        entries.extend(bone)
+        self.assertEqual(len(entries), 493)
         mapping = {r["absolute_path"]: r for r in entries}
         self.assertEqual(len(mapping), len(entries))
         for r in entries:
@@ -114,6 +118,8 @@ class ReportTest(unittest.TestCase):
             )
             if p.parent.name == "ik":
                 rel = "ik_comparison_20261214/ik/" + p.name
+            if p.parent.name == "bone_ik":
+                rel = "bone_hier_20261215/report/" + p.name
             match = [v for k, v in mapping.items() if k.endswith("/" + rel)]
             self.assertEqual(len(match), 1, rel)
             self.assertEqual(
@@ -121,7 +127,11 @@ class ReportTest(unittest.TestCase):
             )
 
     def test_links(self):
-        for p in [ROOT / "README.md", *(ROOT / "docs").glob("*.md")]:
+        for p in [
+            ROOT / "README.md",
+            *(ROOT / "docs").glob("*.md"),
+            *(ROOT / "experiments").rglob("*.md"),
+        ]:
             for ref in re.findall(r"\]\(([^)]+)\)", p.read_text()):
                 if not ref.startswith("https://"):
                     target, _, anchor = ref.partition("#")

@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1138" viewBox="0 0 1200 1138" role="img"><title>A16 默认 IK、E 逐帧拟合和分层 IK 的输入、变量、更新和回算</title>
+<rect x="0" y="0" width="1200" height="1138" rx="0" fill="#ffffff"/>
+<rect x="28" y="18" width="1144" height="72" rx="12" fill="#122942"/>
+<text x="600" y="63" font-size="26" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">相机坐标系下的 13 个 3D 关节  ·  SMPL-X Neutral  ·  每条记录独立评分</text>
+<line x1="214" y1="92" x2="214" y2="117" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="208" y1="111" x2="214" y2="117" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="220" y1="111" x2="214" y2="117" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="28" y="124" width="372" height="62" rx="10" fill="#4d6378"/>
+<text x="214" y="163" font-size="24" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">A16   默认 IK</text>
+<rect x="28" y="198" width="372" height="166" rx="10" fill="#f1f5f8"/>
+<line x1="110" y1="218" x2="86" y2="227" stroke="#4d6378" stroke-width="4" stroke-linecap="round"/>
+<line x1="110" y1="218" x2="134" y2="227" stroke="#4d6378" stroke-width="4" stroke-linecap="round"/>
+<line x1="86" y1="227" x2="95" y2="270" stroke="#4d6378" stroke-width="4" stroke-linecap="round"/>
+<line x1="134" y1="227" x2="125" y2="270" stroke="#4d6378" stroke-width="4" stroke-linecap="round"/>
+<line x1="86" y1="227" x2="71" y2="254" stroke="#4d6378" stroke-width="4" stroke-linecap="round"/>
+<line x1="134" y1="227" x2="149" y2="254" stroke="#4d6378" stroke-width="4" stroke-linecap="round"/>
+<line x1="71" y1="254" x2="56" y2="276" stroke="#4d6378" stroke-width="4" stroke-linecap="round"/>
+<line x1="149" y1="254" x2="164" y2="276" stroke="#4d6378" stroke-width="4" stroke-linecap="round"/>
+<line x1="95" y1="270" x2="125" y2="270" stroke="#4d6378" stroke-width="4" stroke-linecap="round"/>
+<line x1="95" y1="270" x2="93" y2="306" stroke="#4d6378" stroke-width="4" stroke-linecap="round"/>
+<line x1="125" y1="270" x2="127" y2="306" stroke="#4d6378" stroke-width="4" stroke-linecap="round"/>
+<line x1="93" y1="306" x2="89" y2="343" stroke="#4d6378" stroke-width="4" stroke-linecap="round"/>
+<line x1="127" y1="306" x2="131" y2="343" stroke="#4d6378" stroke-width="4" stroke-linecap="round"/>
+<circle cx="110" cy="218" r="5.5" fill="#4d6378"/>
+<circle cx="110" cy="218" r="2" fill="#ffffff"/>
+<circle cx="86" cy="227" r="5.5" fill="#4d6378"/>
+<circle cx="86" cy="227" r="2" fill="#ffffff"/>
+<circle cx="134" cy="227" r="5.5" fill="#4d6378"/>
+<circle cx="134" cy="227" r="2" fill="#ffffff"/>
+<circle cx="71" cy="254" r="5.5" fill="#4d6378"/>
+<circle cx="71" cy="254" r="2" fill="#ffffff"/>
+<circle cx="149" cy="254" r="5.5" fill="#4d6378"/>
+<circle cx="149" cy="254" r="2" fill="#ffffff"/>
+<circle cx="56" cy="276" r="5.5" fill="#4d6378"/>
+<circle cx="56" cy="276" r="2" fill="#ffffff"/>
+<circle cx="164" cy="276" r="5.5" fill="#4d6378"/>
+<circle cx="164" cy="276" r="2" fill="#ffffff"/>
+<circle cx="95" cy="270" r="5.5" fill="#4d6378"/>
+<circle cx="95" cy="270" r="2" fill="#ffffff"/>
+<circle cx="125" cy="270" r="5.5" fill="#4d6378"/>
+<circle cx="125" cy="270" r="2" fill="#ffffff"/>
+<circle cx="93" cy="306" r="5.5" fill="#4d6378"/>
+<circle cx="93" cy="306" r="2" fill="#ffffff"/>
+<circle cx="127" cy="306" r="5.5" fill="#4d6378"/>
+<circle cx="127" cy="306" r="2" fill="#ffffff"/>
+<circle cx="89" cy="343" r="5.5" fill="#4d6378"/>
+<circle cx="89" cy="343" r="2" fill="#ffffff"/>
+<circle cx="131" cy="343" r="5.5" fill="#4d6378"/>
+<circle cx="131" cy="343" r="2" fill="#ffffff"/>
+<text x="176" y="249" font-size="22" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">单帧输入</text>
+<text x="176" y="285" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">朝向、平移为零</text>
+<text x="176" y="321" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">16 维 β 从零开始</text>
+<line x1="214" y1="368" x2="214" y2="391" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="208" y1="385" x2="214" y2="391" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="220" y1="385" x2="214" y2="391" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="28" y="397" width="372" height="124" rx="10" fill="#f1f5f8"/>
+<text x="214" y="432" font-size="23" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">联合优化</text>
+<text x="214" y="469" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">全局朝向、平移、β</text>
+<text x="214" y="500" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">32 维 VPoser 姿态编码</text>
+<line x1="214" y1="525" x2="214" y2="548" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="208" y1="542" x2="214" y2="548" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="220" y1="542" x2="214" y2="548" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="28" y="554" width="372" height="124" rx="10" fill="#f1f5f8"/>
+<text x="214" y="589" font-size="23" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">米制 Smooth L1</text>
+<text x="214" y="626" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">转折点 1 m，整批取均值</text>
+<text x="214" y="657" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">姿态与体型先验按批求和</text>
+<line x1="214" y1="682" x2="214" y2="705" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="208" y1="699" x2="214" y2="705" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="220" y1="699" x2="214" y2="705" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="28" y="711" width="372" height="124" rx="10" fill="#f1f5f8"/>
+<text x="214" y="746" font-size="23" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">Adam · 统一学习率</text>
+<text x="214" y="783" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">所有参数均为 0.001</text>
+<text x="214" y="814" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">本次各批均跑满 100 步</text>
+<line x1="214" y1="839" x2="214" y2="865" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="208" y1="859" x2="214" y2="865" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="220" y1="859" x2="214" y2="865" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="600" y1="92" x2="600" y2="117" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="594" y1="111" x2="600" y2="117" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="606" y1="111" x2="600" y2="117" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="414" y="124" width="372" height="62" rx="10" fill="#2759b2"/>
+<text x="600" y="163" font-size="24" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">E   逐帧独立拟合</text>
+<rect x="414" y="198" width="372" height="166" rx="10" fill="#edf4ff"/>
+<line x1="496" y1="218" x2="472" y2="227" stroke="#2759b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="496" y1="218" x2="520" y2="227" stroke="#2759b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="472" y1="227" x2="481" y2="270" stroke="#2759b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="520" y1="227" x2="511" y2="270" stroke="#2759b2" stroke-width="4" stroke-linecap="round"/>
+<line x1="472" y1="227" x2="457" y2="254" stroke="#b7c5cf" stroke-width="4" stroke-linecap="round"/>
+<line x1="520" y1="227" x2="535" y2="254" stroke="#b7c5cf" stroke-width="4" stroke-linecap="round"/>
+<line x1="457" y1="254" x2="442" y2="276" stroke="#b7c5cf" stroke-width="4" stroke-linecap="round"/>
+<line x1="535" y1="254" x2="550" y2="276" stroke="#b7c5cf" stroke-width="4" stroke-linecap="round"/>
+<line x1="481" y1="270" x2="511" y2="270" stroke="#b7c5cf" stroke-width="4" stroke-linecap="round"/>
+<line x1="481" y1="270" x2="479" y2="306" stroke="#b7c5cf" stroke-width="4" stroke-linecap="round"/>
+<line x1="511" y1="270" x2="513" y2="306" stroke="#b7c5cf" stroke-width="4" stroke-linecap="round"/>
+<line x1="479" y1="306" x2="475" y2="343" stroke="#b7c5cf" stroke-width="4" stroke-linecap="round"/>
+<line x1="513" y1="306" x2="517" y2="343" stroke="#b7c5cf" stroke-width="4" stroke-linecap="round"/>
+<circle cx="496" cy="218" r="5.5" fill="#2759b2"/>
+<circle cx="496" cy="218" r="2" fill="#ffffff"/>
+<circle cx="472" cy="227" r="5.5" fill="#2759b2"/>
+<circle cx="472" cy="227" r="2" fill="#ffffff"/>
+<circle cx="520" cy="227" r="5.5" fill="#2759b2"/>
+<circle cx="520" cy="227" r="2" fill="#ffffff"/>
+<circle cx="457" cy="254" r="5.5" fill="#94a6b8"/>
+<circle cx="457" cy="254" r="2" fill="#ffffff"/>
+<circle cx="535" cy="254" r="5.5" fill="#94a6b8"/>
+<circle cx="535" cy="254" r="2" fill="#ffffff"/>
+<circle cx="442" cy="276" r="5.5" fill="#94a6b8"/>
+<circle cx="442" cy="276" r="2" fill="#ffffff"/>
+<circle cx="550" cy="276" r="5.5" fill="#94a6b8"/>
+<circle cx="550" cy="276" r="2" fill="#ffffff"/>
+<circle cx="481" cy="270" r="5.5" fill="#2759b2"/>
+<circle cx="481" cy="270" r="2" fill="#ffffff"/>
+<circle cx="511" cy="270" r="5.5" fill="#2759b2"/>
+<circle cx="511" cy="270" r="2" fill="#ffffff"/>
+<circle cx="479" cy="306" r="5.5" fill="#94a6b8"/>
+<circle cx="479" cy="306" r="2" fill="#ffffff"/>
+<circle cx="513" cy="306" r="5.5" fill="#94a6b8"/>
+<circle cx="513" cy="306" r="2" fill="#ffffff"/>
+<circle cx="475" cy="343" r="5.5" fill="#94a6b8"/>
+<circle cx="475" cy="343" r="2" fill="#ffffff"/>
+<circle cx="517" cy="343" r="5.5" fill="#94a6b8"/>
+<circle cx="517" cy="343" r="2" fill="#ffffff"/>
+<text x="562" y="249" font-size="22" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">单帧输入</text>
+<text x="562" y="285" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">躯干 SVD 定朝向</text>
+<text x="562" y="321" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">双髋中点定平移</text>
+<line x1="600" y1="368" x2="600" y2="391" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="594" y1="385" x2="600" y2="391" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="606" y1="385" x2="600" y2="391" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="414" y="397" width="372" height="124" rx="10" fill="#edf4ff"/>
+<text x="600" y="432" font-size="23" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">联合优化</text>
+<text x="600" y="469" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">全局朝向、平移、10 维 β</text>
+<text x="600" y="500" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">32 维 VPoser 姿态编码</text>
+<line x1="600" y1="525" x2="600" y2="548" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="594" y1="542" x2="600" y2="548" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="606" y1="542" x2="600" y2="548" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="414" y="554" width="372" height="124" rx="10" fill="#edf4ff"/>
+<text x="600" y="589" font-size="23" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">毫米制 Smooth L1</text>
+<text x="600" y="626" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">转折点 30 mm，逐帧取均值</text>
+<text x="600" y="657" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">跨帧求和，保留两项先验</text>
+<line x1="600" y1="682" x2="600" y2="705" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="594" y1="699" x2="600" y2="705" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="606" y1="699" x2="600" y2="705" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="414" y="711" width="372" height="124" rx="10" fill="#edf4ff"/>
+<text x="600" y="746" font-size="23" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#2759b2">Adam · 分参数学习率</text>
+<text x="600" y="783" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">朝向 0.04，平移 0.015</text>
+<text x="600" y="814" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">β 0.05，姿态 0.08，共 300 步</text>
+<line x1="600" y1="839" x2="600" y2="865" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="594" y1="859" x2="600" y2="865" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="606" y1="859" x2="600" y2="865" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="986" y1="92" x2="986" y2="117" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="980" y1="111" x2="986" y2="117" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="992" y1="111" x2="986" y2="117" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="800" y="124" width="372" height="62" rx="10" fill="#00755b"/>
+<text x="986" y="163" font-size="24" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#ffffff">Ours   骨长约束与分层 IK</text>
+<rect x="800" y="198" width="372" height="166" rx="10" fill="#e6f6ef"/>
+<line x1="882" y1="218" x2="858" y2="227" stroke="#b7c5cf" stroke-width="4" stroke-linecap="round"/>
+<line x1="882" y1="218" x2="906" y2="227" stroke="#b7c5cf" stroke-width="4" stroke-linecap="round"/>
+<line x1="858" y1="227" x2="867" y2="270" stroke="#b7c5cf" stroke-width="4" stroke-linecap="round"/>
+<line x1="906" y1="227" x2="897" y2="270" stroke="#b7c5cf" stroke-width="4" stroke-linecap="round"/>
+<line x1="858" y1="227" x2="843" y2="254" stroke="#00755b" stroke-width="4" stroke-linecap="round"/>
+<line x1="906" y1="227" x2="921" y2="254" stroke="#00755b" stroke-width="4" stroke-linecap="round"/>
+<line x1="843" y1="254" x2="828" y2="276" stroke="#00755b" stroke-width="4" stroke-linecap="round"/>
+<line x1="921" y1="254" x2="936" y2="276" stroke="#00755b" stroke-width="4" stroke-linecap="round"/>
+<line x1="867" y1="270" x2="897" y2="270" stroke="#00755b" stroke-width="4" stroke-linecap="round"/>
+<line x1="867" y1="270" x2="865" y2="306" stroke="#00755b" stroke-width="4" stroke-linecap="round"/>
+<line x1="897" y1="270" x2="899" y2="306" stroke="#00755b" stroke-width="4" stroke-linecap="round"/>
+<line x1="865" y1="306" x2="861" y2="343" stroke="#00755b" stroke-width="4" stroke-linecap="round"/>
+<line x1="899" y1="306" x2="903" y2="343" stroke="#00755b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="882" cy="218" r="5.5" fill="#94a6b8"/>
+<circle cx="882" cy="218" r="2" fill="#ffffff"/>
+<circle cx="858" cy="227" r="5.5" fill="#00755b"/>
+<circle cx="858" cy="227" r="2" fill="#ffffff"/>
+<circle cx="906" cy="227" r="5.5" fill="#00755b"/>
+<circle cx="906" cy="227" r="2" fill="#ffffff"/>
+<circle cx="843" cy="254" r="5.5" fill="#00755b"/>
+<circle cx="843" cy="254" r="2" fill="#ffffff"/>
+<circle cx="921" cy="254" r="5.5" fill="#00755b"/>
+<circle cx="921" cy="254" r="2" fill="#ffffff"/>
+<circle cx="828" cy="276" r="5.5" fill="#00755b"/>
+<circle cx="828" cy="276" r="2" fill="#ffffff"/>
+<circle cx="936" cy="276" r="5.5" fill="#00755b"/>
+<circle cx="936" cy="276" r="2" fill="#ffffff"/>
+<circle cx="867" cy="270" r="5.5" fill="#00755b"/>
+<circle cx="867" cy="270" r="2" fill="#ffffff"/>
+<circle cx="897" cy="270" r="5.5" fill="#00755b"/>
+<circle cx="897" cy="270" r="2" fill="#ffffff"/>
+<circle cx="865" cy="306" r="5.5" fill="#00755b"/>
+<circle cx="865" cy="306" r="2" fill="#ffffff"/>
+<circle cx="899" cy="306" r="5.5" fill="#00755b"/>
+<circle cx="899" cy="306" r="2" fill="#ffffff"/>
+<circle cx="861" cy="343" r="5.5" fill="#00755b"/>
+<circle cx="861" cy="343" r="2" fill="#ffffff"/>
+<circle cx="903" cy="343" r="5.5" fill="#00755b"/>
+<circle cx="903" cy="343" r="2" fill="#ffffff"/>
+<text x="948" y="249" font-size="22" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">同人多帧输入</text>
+<text x="948" y="285" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">从共享拟合 T00 启动</text>
+<text x="948" y="321" font-size="19" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">取 9 个长度的中位数</text>
+<line x1="986" y1="368" x2="986" y2="391" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="980" y1="385" x2="986" y2="391" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="992" y1="385" x2="986" y2="391" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="800" y="397" width="372" height="124" rx="10" fill="#e6f6ef"/>
+<text x="986" y="432" font-size="23" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">先拟合体型，再冻结 β</text>
+<text x="986" y="469" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">骨长残差、躯干跨度和先验</text>
+<text x="986" y="500" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">每组只保留一套 10 维 β</text>
+<line x1="986" y1="525" x2="986" y2="548" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="980" y1="542" x2="986" y2="548" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="992" y1="542" x2="986" y2="548" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="800" y="554" width="372" height="124" rx="10" fill="#e6f6ef"/>
+<text x="986" y="589" font-size="23" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">直接优化关节旋转</text>
+<text x="986" y="626" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">局部旋转以 T00 为软约束</text>
+<text x="986" y="657" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">每帧更新全局朝向和平移</text>
+<line x1="986" y1="682" x2="986" y2="705" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="980" y1="699" x2="986" y2="705" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="992" y1="699" x2="986" y2="705" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="800" y="711" width="372" height="124" rx="10" fill="#e6f6ef"/>
+<text x="986" y="746" font-size="23" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">解析雅可比 · 阻尼最小二乘</text>
+<text x="986" y="783" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">躯干与锁骨 4 步，四肢 4 步</text>
+<text x="986" y="814" font-size="21" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">最后全身联合更新 10 步</text>
+<line x1="986" y1="839" x2="986" y2="865" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="980" y1="859" x2="986" y2="865" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="992" y1="859" x2="986" y2="865" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="28" y="872" width="1144" height="67" rx="10" fill="#f1f5f8"/>
+<text x="600" y="914" font-size="23" font-weight="700" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">输出体型、姿态、朝向和平移   →   完整 SMPL-X 回算   →   对同一组 13 点计算残差</text>
+<line x1="214" y1="941" x2="214" y2="965" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="208" y1="959" x2="214" y2="965" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="220" y1="959" x2="214" y2="965" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="28" y="972" width="372" height="116" rx="10" fill="#f1f5f8"/>
+<text x="46" y="1016" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">PA-MPJPE</text>
+<text x="382" y="1016" font-size="25" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">175.959 mm</text>
+<text x="46" y="1061" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">相机 MPJPE</text>
+<text x="382" y="1061" font-size="25" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">904.079 mm</text>
+<line x1="600" y1="941" x2="600" y2="965" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="594" y1="959" x2="600" y2="965" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="606" y1="959" x2="600" y2="965" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="414" y="972" width="372" height="116" rx="10" fill="#edf4ff"/>
+<text x="432" y="1016" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">PA-MPJPE</text>
+<text x="768" y="1016" font-size="25" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">16.178 mm</text>
+<text x="432" y="1061" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">相机 MPJPE</text>
+<text x="768" y="1061" font-size="25" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">15.835 mm</text>
+<line x1="986" y1="941" x2="986" y2="965" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="980" y1="959" x2="986" y2="965" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<line x1="992" y1="959" x2="986" y2="965" stroke="#4d6378" stroke-width="2" stroke-linecap="round"/>
+<rect x="800" y="972" width="372" height="116" rx="10" fill="#e6f6ef"/>
+<text x="818" y="1016" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">PA-MPJPE</text>
+<text x="1154" y="1016" font-size="25" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">10.511 mm</text>
+<text x="818" y="1061" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">相机 MPJPE</text>
+<text x="1154" y="1061" font-size="25" font-weight="700" text-anchor="end" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">9.929 mm</text>
+<text x="600" y="1122" font-size="19" font-weight="400" text-anchor="middle" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">橙色标出优化变量的改变。三列是独立对照，T00 为无时序损失的共享体型初始解。</text>
+<rect x="800" y="398" width="6" height="122" rx="3" fill="#a94712"/>
+<rect x="800" y="555" width="6" height="122" rx="3" fill="#a94712"/>
+</svg>

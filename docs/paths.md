@@ -1,14 +1,30 @@
 # 开发机文件与行号索引
 
-2026-12-14 在资源区 5 保存了两轮实验快照。[新增 IK 文件清单](../provenance/ik_files.csv)收录默认 IK 和逐项对照的 160 个文件。首轮[文件清单](../provenance/files.csv)逐项记录 **262 个文件的绝对路径、字节数、SHA-256**。清单便于有访问权限的成员查找原件，路径不提供访问权限。它覆盖实验输入、脚本、日志和产物，跳过缓存、下载工具及依赖库。目录如迁移，可通过哈希匹配原件。
+2026-12-14 至 15 日，在资源区 5 保存了三轮实验快照，共 493 个文件。[骨长与分层 IK 清单](../provenance/bone_ik_files.csv)收录 71 个文件。[新增 IK 文件清单](../provenance/ik_files.csv)收录默认 IK 和逐项对照的 160 个文件。首轮[文件清单](../provenance/files.csv)逐项记录 **262 个文件的绝对路径、字节数、SHA-256**。清单便于有访问权限的成员查找原件，路径不提供访问权限。它覆盖实验输入、脚本、日志和产物，跳过缓存、下载工具及依赖库。目录如迁移，可通过哈希匹配原件。
 
 |下文简称|开发机绝对目录|
 |---|---|
 |F| `/project/fileset/xts0007/260802038/fit_audit_20261214` |
 |I| `/project/fileset/xts0007/260802038/ik_comparison_20261214` |
+|H| `/project/fileset/xts0007/260802038/bone_hier_20261215` |
 |C| `/project/fileset/xts0007/260802038/camera_audit_20261214` |
 
-`D` 取 `EgoPW`、`SceneEgo`、`EgoWholeBody`、`UnrealEgo-RW`、`EgoFishBody` 之一。表中 `F/`、`I/` 和 `C/` 分别替换为上表目录。
+`D` 取 `EgoPW`、`SceneEgo`、`EgoWholeBody`、`UnrealEgo-RW`、`EgoFishBody` 之一。表中 `F/`、`I/`、`H/` 和 `C/` 分别替换为上表目录。
+
+## 骨长与分层 IK
+
+`M` 取 `bone`、`no_bone`、`flat`、`tight` 或 `guard`。主方案是 `bone`。原始行号从 0 开始，不按拟合批次拆分文件。
+
+|查找内容|开发机路径与字段|
+|---|---|
+|初值及分组| `F/shared_temporal/shared/D.npz` 中的 T00 和 `F/shared_temporal/D_index.npz` 中的 `pid` |
+|拟合参数| `H/M/D.npz` 中的 `pose_body`、`root_orient`、`trans`、`betas`、`pred` 及相对 T00 的旋转变化 `rot_delta`。位置单位为米，角度单位为弧度 |
+|按组查体型与目标骨长| 同一文件内按 `pid[i]` 查 `shared_beta` 和 `target_lengths_mm`。前者与第 i 行的 `betas` 逐元素相同 |
+|误差与检查| `H/M/D_scores.npz` 中 `s` 三列依次为相机、双髋和 PA 误差，单位为 mm。另有三帧运动指标 `mo`、骨长绝对误差 `bone_err` 和检查记录 `checks` |
+|汇总统计| `H/report/summary.csv`、`H/report/groups.csv`、`H/report/checks.json`，与[公开结果](../results/bone_ik/)逐字节对应 |
+|求解、复核与日志| `H/experiments/bone_ik/reproduce.sh`、`H/scripts/bone_ik.py`、`H/scripts/bone_validate.py`、`H/scripts/bone_report.py`、`H/M.log`、`H/validate.log`、`H/guard_check.log` |
+
+例如，主方案的 EgoPW 第 121920 行使用 `H/bone/EgoPW.npz` 和 `H/bone/EgoPW_scores.npz` 的第 121920 行。运动指标另按连续三帧编号，见下文的分组索引。
 
 ## 新增的默认 IK 对照
 

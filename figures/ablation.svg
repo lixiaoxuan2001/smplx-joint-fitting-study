@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="554" viewBox="0 0 1200 554" role="img"><title>同一组 13 关节的平均误差，越小越好</title>
+<rect x="0" y="0" width="1200" height="554" rx="0" fill="#ffffff"/>
+<text x="30" y="43" font-size="25" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#122942">消融与约束</text>
+<text x="1162" y="43" font-size="20" font-weight="400" text-anchor="end" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#4d6378">绿色为主方案  ·  两列均从 0 开始</text>
+<text x="215" y="90" font-size="22" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">PA-MPJPE  (mm)</text>
+<text x="703" y="90" font-size="22" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">相机 MPJPE  (mm)</text>
+<line x1="30" y1="105" x2="1168" y2="105" stroke="#d3dfe7" stroke-width="2" stroke-linecap="round"/>
+<text x="30" y="147" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">逐帧 E</text>
+<rect x="215" y="130" width="307.38698904447466" height="20" rx="3" fill="#2759b2"/>
+<text x="534.3869890444746" y="147" font-size="21" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">16.178</text>
+<rect x="703" y="130" width="300.86027260393024" height="20" rx="3" fill="#2759b2"/>
+<text x="1015.8602726039303" y="147" font-size="21" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#2759b2">15.835</text>
+<text x="30" y="205" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">共享 T00</text>
+<rect x="215" y="188" width="333.5406924562151" height="20" rx="3" fill="#4d6378"/>
+<text x="560.5406924562151" y="205" font-size="21" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">17.555</text>
+<rect x="703" y="188" width="332.1216267400869" height="20" rx="3" fill="#4d6378"/>
+<text x="1047.1216267400869" y="205" font-size="21" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">17.480</text>
+<text x="30" y="263" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">沿用旧体型</text>
+<rect x="215" y="246" width="232.9930236304918" height="20" rx="3" fill="#4d6378"/>
+<text x="459.9930236304918" y="263" font-size="21" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">12.263</text>
+<rect x="703" y="246" width="216.4325356632681" height="20" rx="3" fill="#4d6378"/>
+<text x="931.4325356632681" y="263" font-size="21" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">11.391</text>
+<rect x="20" y="287" width="1160" height="54" rx="6" fill="#e6f6ef"/>
+<text x="30" y="321" font-size="21" font-weight="700" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#00755b">分层 IK</text>
+<rect x="215" y="304" width="199.7050817697628" height="20" rx="3" fill="#00755b"/>
+<text x="426.70508176976284" y="321" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">10.511</text>
+<rect x="703" y="304" width="188.65649579389463" height="20" rx="3" fill="#00755b"/>
+<text x="903.6564957938947" y="321" font-size="21" font-weight="700" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#00755b">9.929</text>
+<text x="30" y="379" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">全身联合 IK</text>
+<rect x="215" y="362" width="198.9097251502046" height="20" rx="3" fill="#4d6378"/>
+<text x="425.9097251502046" y="379" font-size="21" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">10.469</text>
+<rect x="703" y="362" width="187.70833073607278" height="20" rx="3" fill="#4d6378"/>
+<text x="902.7083307360728" y="379" font-size="21" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">9.879</text>
+<text x="30" y="437" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">收紧体型</text>
+<rect x="215" y="420" width="210.19817745919974" height="20" rx="3" fill="#4d6378"/>
+<text x="437.19817745919977" y="437" font-size="21" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">11.063</text>
+<rect x="703" y="420" width="198.2888989429653" height="20" rx="3" fill="#4d6378"/>
+<text x="913.2888989429653" y="437" font-size="21" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">10.436</text>
+<text x="30" y="495" font-size="21" font-weight="400" text-anchor="start" font-family="Heiti SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#1a3248">再限旋转</text>
+<rect x="215" y="478" width="227.0006090714117" height="20" rx="3" fill="#4d6378"/>
+<text x="454.0006090714117" y="495" font-size="21" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">11.947</text>
+<rect x="703" y="478" width="217.12361845131218" height="20" rx="3" fill="#4d6378"/>
+<text x="932.1236184513122" y="495" font-size="21" font-weight="400" text-anchor="start" font-family="Arial, Liberation Sans, sans-serif" fill="#4d6378">11.428</text>
+</svg>

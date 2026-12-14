@@ -10,7 +10,7 @@ failed = 0
 
 
 def records():
-    for filename in ["files.csv", "ik_files.csv"]:
+    for filename in ["files.csv", "ik_files.csv", "bone_ik_files.csv"]:
         with (directory / filename).open(encoding="utf-8") as f:
             yield from csv.DictReader(f)
 
