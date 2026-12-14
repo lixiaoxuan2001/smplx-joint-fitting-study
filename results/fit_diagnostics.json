@@ -1,0 +1,42 @@
+{
+  "EgoPW": {
+    "n": 133100,
+    "beta_abs_p99": 4.394292831420898,
+    "beta_abs_max": 7.256475925445557,
+    "rows_beta_abs_over_3": 37261,
+    "worse_pa_over_10mm": 662,
+    "worse_camera_over_10mm": 0
+  },
+  "SceneEgo": {
+    "n": 14838,
+    "beta_abs_p99": 3.2126591205596924,
+    "beta_abs_max": 9.789641380310059,
+    "rows_beta_abs_over_3": 216,
+    "worse_pa_over_10mm": 98,
+    "worse_camera_over_10mm": 91
+  },
+  "UnrealEgo-RW": {
+    "n": 219576,
+    "beta_abs_p99": 3.5934300422668457,
+    "beta_abs_max": 7.300534725189209,
+    "rows_beta_abs_over_3": 22389,
+    "worse_pa_over_10mm": 1817,
+    "worse_camera_over_10mm": 1443
+  },
+  "EgoWholeBody": {
+    "n": 50012,
+    "beta_abs_p99": 2.426009178161621,
+    "beta_abs_max": 7.65931510925293,
+    "rows_beta_abs_over_3": 104,
+    "worse_pa_over_10mm": 1589,
+    "worse_camera_over_10mm": 857
+  },
+  "EgoFishBody": {
+    "n": 104722,
+    "beta_abs_p99": 1.0799752473831177,
+    "beta_abs_max": 2.6456305980682373,
+    "rows_beta_abs_over_3": 0,
+    "worse_pa_over_10mm": 1489,
+    "worse_camera_over_10mm": 1498
+  }
+}

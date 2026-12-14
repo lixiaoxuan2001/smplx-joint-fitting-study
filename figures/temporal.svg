@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 466" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"><title>共享体型后，时序权重如何影响误差？</title><rect width="1080" height="466" fill="#f7fafc" rx="18"/>
+<text x="36" y="48" font-size="27" font-weight="700" fill="#112b46" text-anchor="start">共享体型后，时序权重如何影响误差？</text>
+<text x="36" y="81" font-size="18" font-weight="400" fill="#465f76" text-anchor="start">五套数据 · 522,248 条记录 · 仅 3D 约束 · 各列独立刻度，数值越低越好</text>
+<text x="38" y="136" font-size="18" font-weight="700" fill="#465f76" text-anchor="start">时序权重</text>
+<text x="42" y="186" font-size="20" font-weight="700" fill="#112b46" text-anchor="start">0.00</text>
+<path d="M35 202 L1045 202" stroke="#d9e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="42" y="236" font-size="20" font-weight="700" fill="#112b46" text-anchor="start">0.02</text>
+<path d="M35 252 L1045 252" stroke="#d9e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="42" y="286" font-size="20" font-weight="700" fill="#112b46" text-anchor="start">0.05</text>
+<path d="M35 302 L1045 302" stroke="#d9e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="42" y="336" font-size="20" font-weight="700" fill="#112b46" text-anchor="start">0.10</text>
+<path d="M35 352 L1045 352" stroke="#d9e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="42" y="386" font-size="20" font-weight="700" fill="#112b46" text-anchor="start">0.20</text>
+<path d="M35 402 L1045 402" stroke="#d9e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="180" y="136" font-size="18" font-weight="700" fill="#465f76" text-anchor="start">相机 MPJPE · mm</text>
+<path d="M180 179 L337 179" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="193.23519915789475" cy="179" r="7" fill="#2553b8"/>
+<text x="436" y="186" font-size="20" font-weight="700" fill="#2553b8" text-anchor="end">17.480</text>
+<path d="M180 229 L337 229" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="191.08935621052623" cy="229" r="7" fill="#00796b"/>
+<text x="436" y="236" font-size="20" font-weight="700" fill="#00796b" text-anchor="end">17.467</text>
+<path d="M180 279 L337 279" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="199.27282421052627" cy="279" r="7" fill="#2553b8"/>
+<text x="436" y="286" font-size="20" font-weight="700" fill="#2553b8" text-anchor="end">17.517</text>
+<path d="M180 329 L337 329" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="228.04783378947377" cy="329" r="7" fill="#2553b8"/>
+<text x="436" y="336" font-size="20" font-weight="700" fill="#2553b8" text-anchor="end">17.691</text>
+<path d="M180 379 L337 379" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="325.287452947368" cy="379" r="7" fill="#2553b8"/>
+<text x="436" y="386" font-size="20" font-weight="700" fill="#2553b8" text-anchor="end">18.279</text>
+<text x="479" y="136" font-size="18" font-weight="700" fill="#465f76" text-anchor="start">PA-MPJPE · mm</text>
+<path d="M479 179 L636 179" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="507.36104844827616" cy="179" r="7" fill="#2553b8"/>
+<text x="735" y="186" font-size="20" font-weight="700" fill="#2553b8" text-anchor="end">17.555</text>
+<path d="M479 229 L636 229" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="497.3499975862068" cy="229" r="7" fill="#2553b8"/>
+<text x="735" y="236" font-size="20" font-weight="700" fill="#2553b8" text-anchor="end">17.518</text>
+<path d="M479 279 L636 279" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="494.4905132758623" cy="279" r="7" fill="#00796b"/>
+<text x="735" y="286" font-size="20" font-weight="700" fill="#00796b" text-anchor="end">17.507</text>
+<path d="M479 329 L636 329" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="512.037916034483" cy="329" r="7" fill="#2553b8"/>
+<text x="735" y="336" font-size="20" font-weight="700" fill="#2553b8" text-anchor="end">17.572</text>
+<path d="M479 379 L636 379" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="619.3173694827581" cy="379" r="7" fill="#2553b8"/>
+<text x="735" y="386" font-size="20" font-weight="700" fill="#2553b8" text-anchor="end">17.968</text>
+<text x="778" y="136" font-size="18" font-weight="700" fill="#465f76" text-anchor="start">二阶误差 · mm/帧²</text>
+<path d="M778 179 L935 179" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="794.40669625" cy="179" r="7" fill="#2553b8"/>
+<text x="1034" y="186" font-size="20" font-weight="700" fill="#2553b8" text-anchor="end">6.418</text>
+<path d="M778 229 L935 229" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="789.382739425" cy="229" r="7" fill="#00796b"/>
+<text x="1034" y="236" font-size="20" font-weight="700" fill="#00796b" text-anchor="end">6.290</text>
+<path d="M778 279 L935 279" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="812.827769225" cy="279" r="7" fill="#2553b8"/>
+<text x="1034" y="286" font-size="20" font-weight="700" fill="#2553b8" text-anchor="end">6.887</text>
+<path d="M778 329 L935 329" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="854.669226925" cy="329" r="7" fill="#2553b8"/>
+<text x="1034" y="336" font-size="20" font-weight="700" fill="#2553b8" text-anchor="end">7.953</text>
+<path d="M778 379 L935 379" stroke="#cedce8" stroke-width="3" stroke-linecap="round"/>
+<circle cx="922.174454125" cy="379" r="7" fill="#2553b8"/>
+<text x="1034" y="386" font-size="20" font-weight="700" fill="#2553b8" text-anchor="end">9.673</text>
+<text x="36" y="439" font-size="18" font-weight="700" fill="#00796b" text-anchor="start">绿色标出每列最低值。权重 0.02 和 0.05 的 PA-MPJPE 仅相差约 0.011 mm。</text>
+</svg>

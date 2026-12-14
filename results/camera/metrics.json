@@ -1,0 +1,77 @@
+{
+  "EgoPW": {
+    "samples": 133100,
+    "masked_points": 1996500,
+    "outside_image": 378,
+    "reproject_px": {
+      "points": 1996500,
+      "median": 2.843774923139773e-05,
+      "mean": 3.086956001119481e-05,
+      "p95": 6.218243415351753e-05,
+      "maximum": 0.00046787457134958295
+    }
+  },
+  "SceneEgo": {
+    "samples": 14838,
+    "masked_points": 192894,
+    "outside_image": 130,
+    "reproject_px": {
+      "points": 192894,
+      "median": 2.3077844508911372e-05,
+      "mean": 2.228921949086241e-05,
+      "p95": 3.587568357785789e-05,
+      "maximum": 8.297287336862638e-05
+    },
+    "max_depth_difference_m": 0.0
+  },
+  "EgoWholeBody": {
+    "samples": 50012,
+    "masked_points": 700168,
+    "outside_image": 732,
+    "reproject_px": {
+      "points": 700168,
+      "median": 2.2213938114381396e-05,
+      "mean": 2.1856675378186908e-05,
+      "p95": 3.6469522202790916e-05,
+      "maximum": 8.153704699703229e-05
+    },
+    "max_depth_difference_m": 0.0,
+    "max_orthogonality_error": 1.9513118232339366e-07,
+    "max_det_error": 1.621284868580375e-07
+  },
+  "UnrealEgo-RW": {
+    "samples": 219576,
+    "masked_points": 2854488,
+    "stereo_holdout_mm": {
+      "points": 1406392,
+      "median": 2.6908173337251955e-05,
+      "mean": 3.7463764147681e-05,
+      "p95": 0.00010133935292986621,
+      "maximum": 0.0002447901931280586
+    },
+    "outside_image": 3871,
+    "reproject_px": {
+      "points": 2854488,
+      "median": 1.7476051761030192e-05,
+      "mean": 1.8268971640351733e-05,
+      "p95": 3.5669944703585454e-05,
+      "maximum": 9.420499586320467e-05
+    }
+  },
+  "EgoFishBody": {
+    "samples": 104722,
+    "masked_points": 2618050,
+    "outside_image": 44,
+    "outside_fov": 30,
+    "outside_fov_samples": 16,
+    "out_of_fov_zero_xy": 30,
+    "reproject_px": {
+      "points": 2618020,
+      "median": 3.2669893772259445e-05,
+      "mean": 3.7760668526636384e-05,
+      "p95": 7.218967243392955e-05,
+      "maximum": 0.004394982866714053
+    },
+    "max_depth_difference_m": 0.0
+  }
+}

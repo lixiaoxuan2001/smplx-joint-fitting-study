@@ -1,0 +1,15 @@
+.DS_Store
+.tools/
+.venv/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.log
+.env*
+runs/

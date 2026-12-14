@@ -1,0 +1,62 @@
+{
+  "SceneEgo": {
+    "free": {
+      "peak_abs": 9.789641380310059,
+      "row_over_3": 216,
+      "pooled_within_subject_rms": 0.37937953373902017
+    },
+    "shared_temporal": {
+      "peak_abs": 2.2614011764526367,
+      "row_over_3": 0,
+      "pooled_within_subject_rms": 0.0
+    }
+  },
+  "EgoWholeBody": {
+    "free": {
+      "peak_abs": 7.65931510925293,
+      "row_over_3": 104,
+      "pooled_within_subject_rms": 0.3756869265903876
+    },
+    "shared_temporal": {
+      "peak_abs": 1.254842758178711,
+      "row_over_3": 0,
+      "pooled_within_subject_rms": 0.0
+    }
+  },
+  "EgoPW": {
+    "free": {
+      "peak_abs": 7.256475925445557,
+      "row_over_3": 37261,
+      "pooled_within_subject_rms": 0.6435106293663285
+    },
+    "shared_temporal": {
+      "peak_abs": 2.7373836040496826,
+      "row_over_3": 0,
+      "pooled_within_subject_rms": 0.0
+    }
+  },
+  "UnrealEgo-RW": {
+    "free": {
+      "peak_abs": 7.300534725189209,
+      "row_over_3": 22389,
+      "pooled_within_subject_rms": 0.39552107348814425
+    },
+    "shared_temporal": {
+      "peak_abs": 3.1486451625823975,
+      "row_over_3": 36350,
+      "pooled_within_subject_rms": 0.0
+    }
+  },
+  "EgoFishBody": {
+    "free": {
+      "peak_abs": 2.6456305980682373,
+      "row_over_3": 0,
+      "pooled_within_subject_rms": 0.12824439878440722
+    },
+    "shared_temporal": {
+      "peak_abs": 0.1667475402355194,
+      "row_over_3": 0,
+      "pooled_within_subject_rms": 0.0
+    }
+  }
+}

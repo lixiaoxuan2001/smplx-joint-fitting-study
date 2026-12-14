@@ -1,0 +1,76 @@
+{
+  "SceneEgo": {
+    "N": 14838,
+    "people": 3,
+    "tracks": 5,
+    "gaps": 0,
+    "runs": 5,
+    "triplets": 14828,
+    "frames_per_person": [
+      4256,
+      7720,
+      2862
+    ]
+  },
+  "EgoWholeBody": {
+    "N": 50012,
+    "people": 1,
+    "tracks": 2367,
+    "gaps": 0,
+    "runs": 2367,
+    "triplets": 45400,
+    "frames_per_person": [
+      50012
+    ]
+  },
+  "EgoPW": {
+    "N": 133100,
+    "people": 6,
+    "tracks": 47,
+    "gaps": 5,
+    "runs": 52,
+    "triplets": 132996,
+    "frames_per_person": [
+      11400,
+      18900,
+      40700,
+      11700,
+      17700,
+      32700
+    ]
+  },
+  "UnrealEgo-RW": {
+    "N": 219576,
+    "people": 13,
+    "tracks": 996,
+    "gaps": 0,
+    "runs": 996,
+    "triplets": 217584,
+    "frames_per_person": [
+      13832,
+      14658,
+      14790,
+      12740,
+      16520,
+      9324,
+      13594,
+      17076,
+      17504,
+      11780,
+      22518,
+      26174,
+      29066
+    ]
+  },
+  "EgoFishBody": {
+    "N": 104722,
+    "people": 1,
+    "tracks": 523,
+    "gaps": 0,
+    "runs": 523,
+    "triplets": 103676,
+    "frames_per_person": [
+      104722
+    ]
+  }
+}

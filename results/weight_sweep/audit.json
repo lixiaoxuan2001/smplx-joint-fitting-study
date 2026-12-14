@@ -1,0 +1,47 @@
+{
+  "SceneEgo": {
+    "valid": 192764,
+    "removed": 130,
+    "min_per_row": 9,
+    "mean_px": 2.228491143847474e-05,
+    "p95_px": 3.586207092589143e-05,
+    "max_px": 6.3328003155703e-05,
+    "max_lut_deviation_px": 0.00016602576570425498
+  },
+  "EgoWholeBody": {
+    "valid": 649424,
+    "removed": 732,
+    "min_per_row": 10,
+    "mean_px": 2.1722899818612873e-05,
+    "p95_px": 3.63753405457285e-05,
+    "max_px": 7.302369243196587e-05,
+    "max_lut_deviation_px": 0.0001717061510513418
+  },
+  "EgoPW": {
+    "valid": 1729922,
+    "removed": 378,
+    "min_per_row": 10,
+    "mean_px": 3.128915548572017e-05,
+    "p95_px": 6.32962970427672e-05,
+    "max_px": 0.00020285291970510233,
+    "max_lut_deviation_px": 0.00018546205124300076
+  },
+  "UnrealEgo-RW": {
+    "valid": 2850617,
+    "removed": 3871,
+    "min_per_row": 9,
+    "mean_px": 1.8263622739753656e-05,
+    "p95_px": 3.5651115155063966e-05,
+    "max_px": 6.824274332729121e-05,
+    "max_lut_deviation_px": 0.00016721961542931095
+  },
+  "EgoFishBody": {
+    "valid": 1361312,
+    "removed": 74,
+    "min_per_row": 11,
+    "mean_px": 3.656424702159328e-05,
+    "p95_px": 6.742482682853429e-05,
+    "max_px": 0.004394982866714053,
+    "max_lut_deviation_px": 0.0001773281550902744
+  }
+}

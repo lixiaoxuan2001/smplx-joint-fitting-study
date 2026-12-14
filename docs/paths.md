@@ -1,0 +1,51 @@
+# 开发机文件与行号索引
+
+2026-12-14 在资源区 5 对两处实验目录做了快照。[文件清单](../provenance/files.csv)逐项记录 **262 个文件的绝对路径、字节数、SHA-256**。清单便于有访问权限的成员查找原件，路径不提供访问权限。它覆盖实验输入、脚本、日志和产物，跳过缓存、下载工具及依赖库。目录如迁移，可通过哈希匹配原件。
+
+|下文简称|开发机绝对目录|
+|---|---|
+|F| `/project/fileset/xts0007/260802038/fit_audit_20261214` |
+|C| `/project/fileset/xts0007/260802038/camera_audit_20261214` |
+
+`D` 取 `EgoPW`、`SceneEgo`、`EgoWholeBody`、`UnrealEgo-RW`、`EgoFishBody` 之一。表中 `F/` 和 `C/` 分别替换为上表目录。
+
+## 输入、代码和汇总
+
+|查找内容|开发机路径|
+|---|---|
+|原训练参数、关节、掩码、序列元数据| `F/EgoSMPLX_annotations/D/humandata.npz` |
+|模型和先验| `F/SMPLX_NEUTRAL.npz`、`F/vp/V02_05.yaml`、`F/vp/snapshots/vp.ckpt` |
+|上游模块| `F/EgoSMPLX/human_body_prior/models/ik_engine.py`、`F/EgoSMPLX/common/utils/smplx/smplx/` |
+|逐帧拟合与验证| `F/baseline.py`、`F/fit.py`、`F/verify.py`、`F/report.py`、`F/summary.csv`、`F/verification.json`、`F/fit_diagnostics.json` |
+|控制实验及迭代轨迹| `F/shape_control.py`、`F/shape_control.json`、`F/explain_ik.py`、`F/explanation.json` |
+|分组与早期时序实验| `F/shared_temporal/grouping.py`、`F/shared_temporal/solve.py`、`F/shared_temporal/validate.py`、`F/shared_temporal/summary.csv`、`F/shared_temporal/motion.csv`、`F/shared_temporal/shape_check.json` |
+|权重与重投影实验| `F/weight_sweep/reproduce.sh`、`F/weight_sweep/solve_time.py`、`F/weight_sweep/solve_uv.py`、`F/weight_sweep/aggregate.py` |
+|十组结果及检查| `F/weight_sweep/` 下的 `summary.csv`、`paired_deltas.csv`、`diagnostics.csv`、`by_subject.csv`、`audit.json`、`checks.json` |
+|相机核查与参数| `C/check.py`、`C/metrics.json`、`C/annotation_projection.json`、`C/stereo_by_date.json`、`C/check_egopw_centers.py`、`C/egofishbody_out_of_fov.csv` |
+
+## 由方法名定位到逐帧参数
+
+|方法名|含义|开发机文件|
+|---|---|---|
+|train|原训练参数| `F/EgoSMPLX_annotations/D/humandata.npz` 中的 `smplx`，还原关节见 `F/inputs/D.npz` 的 `pred` |
+|free|自由逐帧| `F/fits/D_起始行号.npz`，批长 32,768，文件名末尾为 6 位十进制数 |
+|t00|仅共享 β| `F/shared_temporal/shared/D.npz` |
+|t20|共享 β，时序 0.20| `F/shared_temporal/temporal/D.npz` |
+|t02、t05、t10|时序 0.02、0.05、0.10| `F/weight_sweep/方法名/D.npz` |
+|t02uv05、t05uv05、t05uv20|在对应时序设置下增加 2D 约束，后两位除以 100 为权重| `F/weight_sweep/方法名/D.npz` |
+
+- 所有样本行号从 0 开始。逐帧批次的起始行号为 `(i // 32768) * 32768`，批内行号为 `i % 32768`。共享拟合按原 NPZ 行序保存 `root_orient`、`pose_body`、`trans`、`betas`、`pred` 等。位置以米为单位。
+- `F/shared_temporal/D_index.npz` 含人物编号 `pid`、轨迹编号 `tid`、帧号 `frame`、排序索引 `perm` 及连续三帧中心 `center`。用 `shared_beta[pid[i]]` 查第 i 行的体型。
+- `F/scores/D.npz` 的 `s` 可重排为 `(-1, 2, 3, 3)`，依次对应记录、共同或原生关节、三组比较、三种指标。比较顺序为原参数对标注点、逐帧重拟合对标注点、逐帧重拟合对原参数。指标顺序为相机、双髋、PA。
+- 共享拟合的 `D_scores.npz` 与 `D.npz` 同目录。2D 目标在 `F/weight_sweep/targets/D.npz`。十种方法的统一评价在 `F/weight_sweep/eval/方法名_D.npz`。`s` 三列同上，`px_sum` 和 `px_count` 是行内像素误差和与有效点数。运动指标 `mo` 按三帧组存放，中心对应原始行 `perm[center]`。
+- 例如查 EgoPW 第 121920 行的自由逐帧结果，应读取 `F/fits/EgoPW_098304.npz` 的第 23616 行。对照时序 0.02 的结果，则读 `F/weight_sweep/t02/EgoPW.npz` 第 121920 行，再从 `F/weight_sweep/eval/t02_EgoPW.npz` 的同一行查误差。
+
+## 核验方法
+
+在可访问原目录的开发机上，从本仓库根目录运行以下命令，只读取清单所列文件。
+
+```bash
+python scripts/verify_manifest.py
+```
+
+[复现脚本](../reproduce.sh)是为新目录整理的版本，路径和导入方式与原机脚本有所不同。哈希指向开发机原件。
